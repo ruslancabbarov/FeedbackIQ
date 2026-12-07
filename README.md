@@ -5,7 +5,7 @@
 
 It analyzes customer sentiment, identifies key topics, detects potential sarcasm, evaluates prediction confidence, and highlights feedback that may require human review.
 
-**Live Demo:** https://feedbackiq-srdfm4omezscdwtrgeuc9x.streamlit.app/  
+**Live Demo:** https://feedbackiq-d6adbs2mskccnvwpbzthyp.streamlit.app/#d-y-s-feedback-iq
 **Backend API:** https://feedbackiq-0yye.onrender.com  
 **API Documentation:** https://feedbackiq-0yye.onrender.com/docs  
 **GitHub Repository:** https://github.com/ruslancabbarov/FeedbackIQ
