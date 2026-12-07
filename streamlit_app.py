@@ -20,7 +20,7 @@ REQUEST_TIMEOUT = 300
 
 st.set_page_config(
     page_title="FeedbackIQ | Customer Intelligence",
-    page_icon="ðŸ“Š",
+    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -92,7 +92,7 @@ def build_dataframe(feedback_analyses):
 # HEADER
 # ============================================================
 
-st.title("ðŸ“Š FeedbackIQ")
+st.title("📊 FeedbackIQ")
 st.caption("AI-POWERED CUSTOMER FEEDBACK INTELLIGENCE PLATFORM")
 
 st.markdown(
@@ -528,4 +528,5 @@ st.caption(
     "FeedbackIQ | AI-Powered Customer Feedback Intelligence | "
     "Built with FastAPI, Streamlit and OpenAI"
 )
+
 
