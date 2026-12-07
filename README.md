@@ -33,6 +33,11 @@ Platformanın əsas məqsədi yalnız rəyləri təsnif etmək deyil, həm də m
 - Ümumi sentiment və topic statistikalarının hesablanması.
 - İnteraktiv dashboard və feedback explorer.
 - Məlumatların keyfiyyətinin yoxlanılması və təmizlənməsi.
+-  Müxtəlif sütun adlarına malik CSV və Excel dataset-lərinin dəstəklənməsi.
+- Feedback mətn sütununun avtomatik aşkarlanması və ya istifadəçi tərəfindən seçilməsi.
+- Mövcud ID sütununun seçilməsi və ya avtomatik ID yaradılması.
+- Müxtəlif dataset strukturlarının API üçün standart formata (`feedback_id`, `text`) çevrilməsi.
+- Analizdən əvvəl məlumatların preview edilməsi və sütun uyğunluğunun yoxlanılması.
 
 ## 2. İstifadə olunan texnologiyalar
 
@@ -93,23 +98,27 @@ flowchart TD
 
 ### Məlumatın emal mərhələləri
 
-**1. Input**
+**1. Input & Column Mapping**
 
-İstifadəçi CSV və ya Excel formatında müştəri rəylərini yükləyir.
+İstifadəçi CSV və ya Excel formatında müştəri rəylərini yükləyir. Sistem feedback mətn sütununu avtomatik aşkarlamağa çalışır və istifadəçiyə lazım gəldikdə sütunu əl ilə seçmək imkanı verir. Mövcud ID sütunu seçilə və ya avtomatik ID yaradıla bilər.
 
-**2. Validation**
+**2. Data Standardization**
+
+Seçilmiş sütunlar backend-in qəbul etdiyi standart formata (`feedback_id`, `text`) çevrilir. Beləliklə, fərqli şirkətlərin müxtəlif column naming conventions istifadə edən dataset-ləri ilə işləmək mümkün olur.
+
+**3. Validation**
 
 Fayl formatı, ölçüsü və məlumatların uyğunluğu yoxlanılır. Dəstəklənməyən və ya boş fayllar üçün uyğun xəta cavabları qaytarılır.
 
-**3. Data Cleaning**
+**4. Data Cleaning**
 
 Boş, yararsız və təkrarlanan məlumatlar müəyyən edilir. Təmizləmə nəticələri ayrıca statistik göstəricilərlə təqdim olunur.
 
-**4. AI-Powered Analysis**
+**5. AI-Powered Analysis**
 
 Hər rəy GPT-4o-mini vasitəsilə analiz edilir.
 
-**5. Classification**
+**6. Classification**
 
 Sistem aşağıdakı nəticələri müəyyənləşdirir:
 
@@ -117,15 +126,15 @@ Sistem aşağıdakı nəticələri müəyyənləşdirir:
 - Topics: Price / Service / Quality / Delivery
 - Sarcasm: True / False
 
-**6. Confidence & Human Review**
+**7. Confidence & Human Review**
 
 Modelin nəticəsinə confidence score təyin edilir. Aşağı inamlı və ya qeyri-müəyyən nəticələr əlavə insan yoxlaması üçün işarələnir.
 
-**7. Aggregation**
+**8. Aggregation**
 
 Fərdi analiz nəticələri ümumi sentiment və topic statistikalarına çevrilir.
 
-**8. Visualization**
+**9. Visualization**
 
 Nəticələr interaktiv Streamlit dashboard-da göstərilir.
 
@@ -355,6 +364,11 @@ The goal is not simply to classify customer reviews, but also to help businesses
 - Aggregated sentiment and topic statistics.
 - Interactive dashboard and feedback explorer.
 - Data quality checks and cleaning.
+- Support for CSV and Excel datasets with different column naming conventions.
+- Automatic detection or manual selection of the feedback text column.
+- Optional selection of an existing ID column or automatic ID generation.
+- Standardization of different dataset structures into the API-compatible format (`feedback_id`, `text`).
+- Dataset preview and column validation before analysis.
 
 ## 2. Technology Stack
 
@@ -415,14 +429,20 @@ flowchart TD
 
 ### Processing Pipeline
 
-1. **Input:** Users upload customer feedback in CSV or Excel format.
-2. **Validation:** File format, size, and data compatibility are checked.
-3. **Data Cleaning:** Empty, invalid, and duplicate records are identified and handled.
-4. **AI Analysis:** Each feedback entry is analyzed using GPT-4o-mini.
-5. **Classification:** Sentiment, topics, and potential sarcasm are identified.
-6. **Confidence & Human Review:** Confidence scores are assigned, and uncertain predictions are flagged for human review.
-7. **Aggregation:** Individual predictions are converted into overall statistics.
-8. **Visualization:** Results are displayed through an interactive Streamlit dashboard.
+1.**1. Input & Column Mapping**
+
+Users upload customer feedback in CSV or Excel format. The system attempts to automatically detect the feedback text column and allows users to select it manually when necessary. An existing ID column can be selected, or IDs can be generated automatically.
+
+**2. Data Standardization**
+The selected columns are transformed into the standardized format (`feedback_id`, `text`) expected by the backend. This enables the platform to process datasets from different companies with varying column naming conventions.
+
+3. **Validation:** File format, size, and data compatibility are checked.
+4. **Data Cleaning:** Empty, invalid, and duplicate records are identified and handled.
+5. **AI Analysis:** Each feedback entry is analyzed using GPT-4o-mini.
+6. **Classification:** Sentiment, topics, and potential sarcasm are identified.
+7. **Confidence & Human Review:** Confidence scores are assigned, and uncertain predictions are flagged for human review.
+8. **Aggregation:** Individual predictions are converted into overall statistics.
+9. **Visualization:** Results are displayed through an interactive Streamlit dashboard.
 
 ## 5. Handling Sarcasm and Ambiguous Feedback
 
